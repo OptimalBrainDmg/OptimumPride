@@ -34,8 +34,8 @@ Load your MP3s onto a microSD card in the root directory, named sequentially (`0
 
 Install these via the Arduino Library Manager:
 
-- **DFMiniMp3** by Makuna
-- **ArduinoLowPower** by Arduino
+- **DFPlayer Mini Mp3** by Makuna
+- **Arduino Low Power** by Arduino
 - **RTCZero** by Arduino
 
 Board support: add Seeed SAMD boards via `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json` in Arduino IDE preferences, then install **Seeed SAMD Boards**.

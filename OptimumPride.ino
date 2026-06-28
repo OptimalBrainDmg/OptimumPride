@@ -2,14 +2,12 @@
 #include <RTCZero.h>
 #include "ArduinoLowPower.h"
 
-
 #define BUTTON_PIN A1
 #define PLAYING_LED A10
 #define MODEL_LED A9
 
-
-class Mp3Notify; 
-typedef DFMiniMp3<HardwareSerial, Mp3Notify> DfMp3; 
+class Mp3Notify;
+typedef DFMiniMp3<HardwareSerial, Mp3Notify> DfMp3;
 DfMp3 dfmp3(Serial1);
 
 RTCZero rtc;
@@ -21,15 +19,15 @@ class Mp3Notify
 public:
   static void PrintlnSourceAction(DfMp3_PlaySources source, const char* action)
   {
-    if (source & DfMp3_PlaySources_Sd) 
+    if (source & DfMp3_PlaySources_Sd)
     {
         Serial.print("SD Card, ");
     }
-    if (source & DfMp3_PlaySources_Usb) 
+    if (source & DfMp3_PlaySources_Usb)
     {
         Serial.print("USB Disk, ");
     }
-    if (source & DfMp3_PlaySources_Flash) 
+    if (source & DfMp3_PlaySources_Flash)
     {
         Serial.print("Flash, ");
     }
@@ -46,7 +44,7 @@ public:
   {
     playing = false;
     Serial.print("Play finished for #");
-    Serial.println(track);  
+    Serial.println(track);
   }
   static void OnPlaySourceOnline([[maybe_unused]] DfMp3& mp3, DfMp3_PlaySources source)
   {
@@ -67,20 +65,19 @@ void wakeUp()
 
 }
 
-
-void setup() 
+void setup()
 {
   Serial.begin(115200);
   dfmp3.begin();
 
   delay(1000);
 
-  dfmp3.reset(); 
+  dfmp3.reset();
   dfmp3.setVolume(25);
   dfmp3.setRepeatPlayCurrentTrack(false);
 
   delay(3000);
-  
+
   Serial.println("Feeling sleepy");
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(PLAYING_LED, OUTPUT);
@@ -88,7 +85,6 @@ void setup()
   digitalWrite(PLAYING_LED, LOW);
   digitalWrite(MODEL_LED, LOW);
   LowPower.attachInterruptWakeup(BUTTON_PIN, wakeUp, FALLING);
-
 }
 
 void loop()
@@ -101,7 +97,8 @@ void loop()
   digitalWrite(MODEL_LED, HIGH);
   dfmp3.playRandomTrackFromAll();
 
-  while (playing) {
+  while (playing)
+  {
     dfmp3.loop();
     delay(10);
   }
