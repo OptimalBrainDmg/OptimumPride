@@ -82,18 +82,19 @@ void setup()
   delay(3000);
   
   Serial.println("Feeling sleepy");
-  pinMode(BUTTON_PIN, INPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(PLAYING_LED, OUTPUT);
   pinMode(MODEL_LED, OUTPUT);
   digitalWrite(PLAYING_LED, LOW);
   digitalWrite(MODEL_LED, LOW);
-  LowPower.attachInterruptWakeup(BUTTON_PIN, wakeUp, CHANGE);
+  LowPower.attachInterruptWakeup(BUTTON_PIN, wakeUp, FALLING);
 
 }
 
-void loop() 
-{  
+void loop()
+{
   sleep();
+  USBDevice.attach();
 
   playing = true;
   digitalWrite(PLAYING_LED, HIGH);
@@ -109,7 +110,8 @@ void loop()
   digitalWrite(MODEL_LED, LOW);
 }
 
-void sleep() 
+void sleep()
 {
+  USBDevice.detach();
   LowPower.deepSleep();
 }
