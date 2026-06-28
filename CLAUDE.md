@@ -50,6 +50,6 @@ The global `playing` flag bridges the `Mp3Notify` callback and the main loop's w
 
 ## Power Management
 
-The DFPlayer Mini is the dominant idle current draw (~20–40 mA even when not playing). The current approach uses the DFPlayer's software sleep command (`dfmp3.sleep()`) before entering deep sleep, and resets it (`dfmp3.reset()`) on wake with a 2-second reinit delay before playback begins.
+The DFPlayer Mini is the dominant idle current draw (~20–40 mA even when not playing). The DFPlayer Mini is left running while the XIAO deep sleeps. Software sleep (`dfmp3.sleep()`) was attempted but caused the module to stop responding — likely a firmware limitation of the specific clone in use.
 
-If software sleep proves insufficient, the next step is hardware power-gating: a P-channel MOSFET or load-switch IC between the power rail and DFPlayer VCC, controlled by a XIAO GPIO. This cuts DFPlayer current to essentially zero but requires the same ~2-second reinit delay on every button press and adds a hardware change.
+The next step for improved battery life is hardware power-gating: a P-channel MOSFET or load-switch IC between the power rail and DFPlayer VCC, controlled by a XIAO GPIO. This cuts DFPlayer current to essentially zero but requires a ~2-second reinit delay on every button press and a hardware change.
