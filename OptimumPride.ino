@@ -78,6 +78,10 @@ void loop() {
   sleep();
   USBDevice.attach();
 
+  dfmp3.reset();
+  delay(2000);
+  dfmp3.setVolume(25);
+
   playing = true;
   digitalWrite(PLAYING_LED, HIGH);
   digitalWrite(MODEL_LED, HIGH);
@@ -93,6 +97,8 @@ void loop() {
 }
 
 void sleep() {
+  dfmp3.sleep();
+  delay(100);
   USBDevice.detach();
   LowPower.deepSleep();
 }
